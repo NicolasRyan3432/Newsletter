@@ -1,6 +1,6 @@
-package factory;
+package com.newsletter.domain;
+
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 
 public class ArtigoPublicitario extends Artigo {
     private String patrocinador;

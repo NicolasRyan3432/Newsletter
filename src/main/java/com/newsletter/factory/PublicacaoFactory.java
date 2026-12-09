@@ -1,5 +1,7 @@
 package factory;
 
+import com.newsletter.domain.Publicacao;
+
 import java.time.LocalDate;
 
 public abstract class PublicacaoFactory {

@@ -1,4 +1,4 @@
-package factory;
+package com.newsletter.domain;
 
 import java.time.LocalDate;
 

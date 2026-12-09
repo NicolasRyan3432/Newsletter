@@ -1,5 +1,8 @@
 package factory;
 
+import com.newsletter.domain.Artigo;
+import com.newsletter.domain.Publicacao;
+
 import java.time.LocalDate;
 
 public class ArtigoFactory extends PublicacaoFactory {
