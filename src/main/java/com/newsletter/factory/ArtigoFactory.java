@@ -1,13 +1,11 @@
-package factory;
+package com.newsletter.factory;
 
 import com.newsletter.domain.Artigo;
 import com.newsletter.domain.Publicacao;
 
-import java.time.LocalDate;
-
 public class ArtigoFactory extends PublicacaoFactory {
     @Override
-    public Publicacao criarPublicacao(String titulo, String autor, LocalDate dataPublicacao) {
-        return new Artigo(titulo, autor, dataPublicacao);
+    public Artigo criarPublicacao(DadosPublicacao dados) {
+        return new Artigo(dados.titulo(), dados.autor(), dados.dataPublicacao());
     }
 }

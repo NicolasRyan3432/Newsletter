@@ -1,9 +1,9 @@
-package factory;
+package com.newsletter.factory;
 
 import com.newsletter.domain.Publicacao;
 
-import java.time.LocalDate;
-
 public abstract class PublicacaoFactory {
-    public abstract Publicacao criarPublicacao(String titulo, String autor, LocalDate dataPublicacao);
+    // muda assinatura de criarPublicacao(String titulo, String autor, LocalDate dataPublicacao);
+    // para usar o record DadosPublicacao.
+    public abstract Publicacao criarPublicacao(DadosPublicacao dados);
 }
