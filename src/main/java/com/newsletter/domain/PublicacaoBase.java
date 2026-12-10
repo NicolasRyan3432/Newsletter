@@ -7,10 +7,17 @@ public abstract class PublicacaoBase implements Publicacao {
     protected String titulo;
     protected String autor;
     protected LocalDate dataPublicacao;
+    // formatador vira uma propriedade ao invés de declará-lo direto no retorno
+    // (cria instância de DateTimeFormatter toda a vez que a função é chamada).
+    private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     @Override
     public String renderizarConteudo() {
-        return "Titulo: " + this.titulo + "\nAutor: " + this.autor +  "\nData: " + this.dataPublicacao;
+        return """
+                Titulo: %s
+                Autor: %s
+                Data: %s
+                """.formatted(titulo, autor, formatarData());
     }
 
     @Override
@@ -23,7 +30,7 @@ public abstract class PublicacaoBase implements Publicacao {
     public LocalDate getDataPublicacao() { return dataPublicacao; }
 
     public String formatarData() {
-        return this.dataPublicacao.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+        return dataPublicacao != null ? this.dataPublicacao.format(FORMATTER) : "Sem data!!";
     }
 
     public void setTitulo(String titulo) { this.titulo = titulo; }
