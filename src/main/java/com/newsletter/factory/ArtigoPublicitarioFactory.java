@@ -3,18 +3,15 @@ package com.newsletter.factory;
 import com.newsletter.domain.ArtigoPublicitario;
 import com.newsletter.exception.NewsletterException;
 
-public class ArtigoPublicitarioFactory extends PublicacaoFactory {
-    // [REMOVIDO] Passa patrocinador no construtor do ArtigoPublicitarioFactory para o ArtigoPublicitario__.
-    // Patrocinador agora vem do record DadosPublicacao para manter a factory *Stateless*
-
+/**
+ * Classe fábrica concreta, retorna um ArtigoPublicitario
+ */
+public class ArtigoPublicitarioFactory extends PublicacaoFactory<ArtigoPublicitario> {
     @Override
-    public ArtigoPublicitario criarPublicacao(DadosPublicacao dados) {
-        if(dados == null) throw new IllegalArgumentException("Os dados não podem ser vazios!!");
-
+    protected ArtigoPublicitario instanciar(DadosPublicacao dados) {
         if(dados.patrocinador() == null || dados.patrocinador().isBlank()) {
             throw new NewsletterException("Erro: artigo publicitário exige um patrocinador informado!!");
         }
-
-        return new ArtigoPublicitario(dados.titulo(), dados.autor(), dados.dataPublicacao(), dados.patrocinador());
+        return new ArtigoPublicitario(dados.titulo(), dados.autor(), dados.conteudo(), dados.dataPublicacao(), dados.patrocinador());
     }
 }
