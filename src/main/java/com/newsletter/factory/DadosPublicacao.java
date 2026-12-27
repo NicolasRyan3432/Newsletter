@@ -13,9 +13,9 @@ public record DadosPublicacao(String titulo,
     public DadosPublicacao {
         titulo = Validacao.validarTexto(titulo, "Título");
         autor = Validacao.validarTexto(autor, "Autor");
-        Validacao.validarNaoNulo(dataPublicacao, "Data de Publicação");
         conteudo = (conteudo == null || conteudo.isBlank()) ? null : conteudo.strip();
         patrocinador = (patrocinador == null || patrocinador.isBlank()) ? null : patrocinador.strip();
+        Validacao.validarData(dataPublicacao);
     }
 
 
