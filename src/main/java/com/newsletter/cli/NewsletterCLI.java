@@ -163,14 +163,14 @@ public final class NewsletterCLI {
             throw new NewsletterException("Não há publicações disponíveis para adicionar nessa seção!!");
         }
 
-        System.out.printf("Ok, agora escolha qual publicação adicionar na seção %s:%n ",  secaoEscolhida.getTitulo());
+        System.out.printf("Ok, agora escolha qual publicação adicionar na seção %s:%n%n ",  secaoEscolhida.getTitulo());
 
         for (int i = 0; i < disponiveis.size(); i++) {
             Publicacao p =  disponiveis.get(i);
             System.out.printf("""
             %d- %s
             Responsável: %s
-            Data de publicação: %s
+            Data de publicação: %s%n
             """, (i + 1), p.getTitulo(), p.getAutor(), p.formatarData());
         }
         System.out.print("Escolha: ");
@@ -283,6 +283,53 @@ public final class NewsletterCLI {
         }
     }
 
+    private void notificarAssinantes() {
+        System.out.println("--- DISPARAR NOTIFICAÇÃO ---");
+        if(publicacoes.isEmpty()) throw new NewsletterException("Não há publicações cadastradas ainda!! Cadastre uma publicação e tente novamente!");
+        if(publicador.getAssinantes().isEmpty()) throw new NewsletterException("Não há assinantes cadastrados no momento, cadastre um assinante e tente novamente!!");
+        System.out.println("Escolha uma publicação para notificar os assinantes sobre ela:\n ");
+
+
+        for (int i = 0; i < publicacoes.size(); i++) {
+            String tipo = publicacoes.get(i) instanceof Secao ? "Seção" : "Publicação";
+            System.out.printf("""
+                    %d - %s '%s'
+                    Data de publicação: %s%n
+                    """, i+1, tipo, publicacoes.get(i).getTitulo(), publicacoes.get(i).formatarData());
+        }
+
+        System.out.print("Escolha: ");
+        int escolha = lerInteiro() - 1;
+        if(escolha < 0 || escolha >= publicacoes.size()) {
+            throw new NewsletterException("O número não existe na lista acima, tente novamente!");
+        }
+        System.out.println();
+        System.out.printf("Notificação disparada para %d assinante(s)!%n%n", publicador.getAssinantes().size());
+
+        publicador.publicar(publicacoes.get(escolha));
+    }
+
+    private void verHistorico() {
+        System.out.println("--- VER HISTÓRICO DE ENVIOS ---");
+        List<Publicacao>  historico =  publicador.getHistorico();
+        if(historico.isEmpty()) {
+            throw new NewsletterException("""
+                    Não há histórico de notificações!!
+                    Verifique se há pelo menos um assinante cadastrado e tente novamente utilizando a opção 7 do menu.
+                    """);
+        }
+        System.out.println();
+
+        for(int i = 0; i < historico.size(); i++) {
+            System.out.printf("""
+                    Envio nº %d:
+                    Título: %s
+                    Autor: %s
+                    Data da publicação: %s%n
+                    """, (i + 1), historico.get(i).getTitulo(), historico.get(i).getAutor(), historico.get(i).formatarData());
+        }
+    }
+
     private void demo() {
         Assinante assinanteEmail = new AssinanteEmail("Nícolas", "nicolas@gmail.com");
         Assinante assinanteTel = new AssinanteSMS("João", "(66) 99245-0032");
@@ -328,6 +375,8 @@ public final class NewsletterCLI {
                     case 4 -> inscreverAssinante();
                     case 5 -> desinscreverAssinante();
                     case 6 -> visualizarAssinantes();
+                    case 7 -> notificarAssinantes();
+                    case 8 -> verHistorico();
                     case 9 -> demo();
                     case 0 -> System.out.println("Encerrando...");
                     default -> throw new NewsletterException("Não existe essa opção no menu, tente novamente!");
