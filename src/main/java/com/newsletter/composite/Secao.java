@@ -2,7 +2,7 @@ package com.newsletter.composite;
 
 import com.newsletter.domain.Publicacao;
 import com.newsletter.exception.NewsletterException;
-
+import com.newsletter.util.Validacao;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,9 +16,9 @@ public class Secao implements Publicacao {
     private final List<Publicacao> publicacoes = new ArrayList<>();
 
     public Secao(String titulo, String autor, LocalDate dataPublicacao) {
-        this.titulo = titulo;
-        this.autor = autor;
-        this.dataPublicacao = dataPublicacao;
+        this.titulo = Validacao.validarTexto(titulo, "Título");
+        this.autor = Validacao.validarTexto(autor, "Autor");
+        this.dataPublicacao = Validacao.validarData(dataPublicacao);
     }
     
     @Override
@@ -116,10 +116,37 @@ public class Secao implements Publicacao {
 
     /**
      * Retorna cópia de publicações para que na classe cliente não modifique a lista original.
+     * @return cópia da lista de publicações
      */
     public List<Publicacao> getPublicacoes() { return List.copyOf(publicacoes); }
 
-    public void setDataPublicacao(LocalDate dataPublicacao) { this.dataPublicacao = dataPublicacao; }
+    /**
+     * Retorna todas as subseções numa só seção
+     * @return Uma lista contendo todas as subseções
+     */
+    public List<Secao> getSubsecoes() {
+        return publicacoes.stream()
+                .filter(Secao.class::isInstance)
+                .map(Secao.class::cast)
+                .toList();
+    }
 
+    /**
+     * Método helper para pegar todas as publicações de dentro da lista interna da seção.
+     * @return {@code List<Publicacao>}
+     */
+    public List<Publicacao> listarTodasPublicacoes() {
+        List<Publicacao> todasPublicacoes = new ArrayList<>();
+        for(Publicacao publicacao : this.publicacoes) {
+            if(publicacao instanceof Secao s) {
+                // adiciona tudo que tem dentro dessa seção dentro de todasPublicacoes
+                todasPublicacoes.addAll(s.getPublicacoes());
+            }
+            todasPublicacoes.add(publicacao);
+        }
+        return todasPublicacoes;
+    }
+
+    public void setDataPublicacao(LocalDate dataPublicacao) { this.dataPublicacao = dataPublicacao; }
     public void setAutor(String autor) { this.autor = autor; }
 }
