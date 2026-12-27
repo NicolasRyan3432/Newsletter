@@ -26,7 +26,7 @@ public class AssinanteEmail extends AssinanteBase {
         String mensagem = """
                 [De %s]
                 [Para %s <%s>]
-                Chegou nova publicação!!
+                Chegou nova publicação!!%n
                 %s
                 """.formatted(publicacao.getAutor(), getNome(), getEmail(), publicacao.renderizarConteudo());
         System.out.println(mensagem);
