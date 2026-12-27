@@ -22,6 +22,7 @@ public abstract class AssinanteBase implements Assinante {
 
     @Override
     public String getNome() { return this.nome; }
+    @Override
     public String getContato() { return this.contato; }
     public void setNome(String nome) { this.nome = Validacao.validarTexto(nome, "Nome"); }
 

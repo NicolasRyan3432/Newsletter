@@ -15,7 +15,7 @@ public class PublicadorNewsletter {
 
     public void inscrever(Assinante assinante) {
         Validacao.validarNaoNulo(assinante, "Assinante");
-        if(assinantes.contains(assinante)) throw new NewsletterException("Erro: assinante já está inscrito!!");
+        if(assinantes.contains(assinante)) throw new NewsletterException("Já existe um assinante inscrito com essa forma de contato!!");
         assinantes.add(assinante);
 
     }

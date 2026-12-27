@@ -8,4 +8,5 @@ import com.newsletter.domain.Publicacao;
 public interface Assinante {
     void receberPublicacao(Publicacao publicacao);
     String getNome();
+    String getContato();
 }
