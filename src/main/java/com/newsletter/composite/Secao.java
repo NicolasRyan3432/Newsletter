@@ -137,13 +137,19 @@ public class Secao implements Publicacao {
      */
     public List<Publicacao> listarTodasPublicacoes() {
         List<Publicacao> todasPublicacoes = new ArrayList<>();
-        for(Publicacao publicacao : this.publicacoes) {
-            if(publicacao instanceof Secao s) {
-                // adiciona tudo que tem dentro dessa seção dentro de todasPublicacoes
-                todasPublicacoes.addAll(s.getPublicacoes());
+        /*
+            DPS: Busca por Profundidade, percorre a lista de publicações do item atual,
+            adiciona tudo dentro de todasPublicacoes e se o item atual for uma Seção,
+            manda percorrer nessa subseção, puxa todos os itens de dentro e depois
+            volta para a seção atual.
+         */
+        for(Publicacao item: this.publicacoes) {
+            todasPublicacoes.add(item);
+            if(item instanceof Secao sub) {
+                todasPublicacoes.addAll(sub.listarTodasPublicacoes());
             }
-            todasPublicacoes.add(publicacao);
         }
+
         return todasPublicacoes;
     }
 
